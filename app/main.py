@@ -17,6 +17,11 @@ jinja_env = Environment(
 
 
 def get_client_ip(request) -> str:
+    # Cloudflare puts real client IP here
+    cf_ip = request.headers.get("CF-Connecting-IP")
+    if cf_ip:
+        return cf_ip.strip()
+
     forwarded_for = request.headers.get("X-Forwarded-For")
     if forwarded_for:
         return forwarded_for.split(",")[0].strip()
