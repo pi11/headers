@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's My IP?</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  />
+  <style>
+    :root {
+      --pico-font-family-sans-serif: "DM Mono", ui-monospace, "Cascadia Code",
+        "Source Code Pro", Menlo, Consolas, monospace;
+      --pico-font-size: 16px;
+    }
+
+    @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap");
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    header {
+      padding-top: 2rem;
+      border-bottom: 1px solid var(--pico-muted-border-color);
+      margin-bottom: 0;
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    header p.subtitle {
+      color: var(--pico-muted-color);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--pico-card-background-color);
+      border: 1px solid var(--pico-muted-border-color);
+      border-radius: var(--pico-border-radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-card .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pico-muted-color);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card .value {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      font-weight: 500;
+      word-break: break-all;
+      color: var(--pico-color);
+      margin: 0;
+    }
+
+    .info-card.ip .value {
+      color: var(--pico-primary);
+    }
+
+    section.about {
+      margin-top: 2.5rem;
+    }
+
+    section.about h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pico-muted-color);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    section.about p {
+      font-size: 0.9rem;
+      color: var(--pico-muted-color);
+      line-height: 1.7;
+    }
+
+    section.endpoints {
+      margin-top: 2.5rem;
+    }
+
+    section.endpoints h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pico-muted-color);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .endpoint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .endpoint-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--pico-muted-border-color);
+      border-radius: var(--pico-border-radius);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .endpoint-item:hover {
+      border-color: var(--pico-primary);
+      background: color-mix(in srgb, var(--pico-primary) 5%, transparent);
+      text-decoration: none;
+    }
+
+    .endpoint-item .path {
+      font-weight: 500;
+      color: var(--pico-primary);
+      min-width: 4rem;
+    }
+
+    .endpoint-item .desc {
+      font-size: 0.85rem;
+      color: var(--pico-muted-color);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--pico-muted-border-color);
+      font-size: 0.8rem;
+      color: var(--pico-muted-color);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>what's my ip?</h1>
+      <p class="subtitle">easy way</p>
+    </header>
+
+    <main>
+      <div class="info-card ip" style="margin-top: 2rem;">
+        <div class="label">IP Address</div>
+        <p class="value">{{ ip }}</p>
+      </div>
+
+      <div class="info-card">
+        <div class="label">User Agent</div>
+        <p class="value" style="font-size: clamp(0.8rem, 2.5vw, 1rem); font-weight: 400;">{{ ua }}</p>
+      </div>
+
+      <section class="about">
+        <h2>Why does this matter?</h2>
+        <p>
+          Your IP address identifies your device on the internet — it's how servers
+          know where to send data back to you. It can reveal your approximate
+          geographic location and is logged by most websites you visit.
+          Your User Agent tells servers what browser and operating system you're
+          running, which is used for compatibility, analytics, and sometimes
+          fingerprinting.
+        </p>
+      </section>
+
+      <section class="endpoints">
+        <h2>Plain text endpoints</h2>
+        <div class="endpoint-list">
+          <a href="/ip" class="endpoint-item">
+            <span class="path">/ip</span>
+            <span class="desc">returns your IP address as plain text</span>
+          </a>
+          <a href="/ua" class="endpoint-item">
+            <span class="path">/ua</span>
+            <span class="desc">returns your User Agent string as plain text</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      no tracking &nbsp;·&nbsp; no js &nbsp;·&nbsp; no cookies
+    </footer>
+  </div>
+</body>
+</html>
