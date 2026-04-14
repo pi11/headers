@@ -1,3 +1,4 @@
 sanic
 sanic-ext
 jinja2
+python-dotenv

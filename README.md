@@ -6,6 +6,7 @@ Maybe some more later.
 ## Endpoints
 
 https://headers.info/ip - Plain text IP address 
+
 https://headers.info/ua - Plain text User Agent string
 
 

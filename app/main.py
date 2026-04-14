@@ -1,9 +1,12 @@
 from sanic import Sanic
 from sanic.response import text, html as html_response
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from dotenv import load_dotenv
 import os
 
-app = Sanic("ipcheck")
+load_dotenv()
+
+app = Sanic("headers")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -46,4 +49,10 @@ async def ua_endpoint(request):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=False, auto_reload=True)
+    app.run(
+        host=os.getenv("HOST", "0.0.0.0"),
+        port=int(os.getenv("PORT", 8000)),
+        workers=int(os.getenv("WORKERS", 1)),
+        debug=os.getenv("DEBUG", "false").lower() == "true",
+        auto_reload=os.getenv("DEBUG", "false").lower() == "true",
+    )
